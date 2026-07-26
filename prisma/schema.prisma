@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Make {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  models    Model[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Model {
+  id        Int       @id @default(autoincrement())
+  name      String
+  makeId    Int
+  make      Make      @relation(fields: [makeId], references: [id])
+  variants  Variant[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([makeId, name])
+}
+
+model Variant {
+  id        Int       @id @default(autoincrement())
+  name      String
+  modelId   Int
+  model     Model     @relation(fields: [modelId], references: [id])
+  vehicles  Vehicle[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([modelId, name])
+}
+
+model Vehicle {
+  id                 Int      @id @default(autoincrement())
+
+  // Basic Information
+  stockId            String   @unique
+  status             String   @default("Available")
+
+  variantId          Int
+  variant            Variant  @relation(fields: [variantId], references: [id])
+
+  year               Int
+  registrationMonth  Int?
+
+  chassisNumber      String   @unique
+
+  // Auction Information
+  auctionGrade       String
+  interiorGrade      String?
+  exteriorGrade      String?
+  condition          String?
+  auctionHouse       String?
+  remarks            String?
+
+  // Specifications
+  mileage            Int
+  fuelType           String
+  engineCC           Int
+  transmission       String
+  driveType          String
+  bodyType           String
+
+  doors              Int?
+  seats              Int?
+
+  exteriorColor      String
+
+  // Dimensions
+  length             Float?
+  width              Float?
+  height             Float?
+
+  // Pricing
+  vehiclePrice       Float
+  serviceCharge      Float
+  inspectionFee      Float
+  fobPrice           Float
+  freightCost        Float
+  grandTotal         Float
+
+  // Image (optional for now)
+  imageUrl           String?
+
+  // System
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
