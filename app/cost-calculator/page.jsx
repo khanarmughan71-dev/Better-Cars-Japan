@@ -1,12 +1,12 @@
 "use client";
 
 import { Suspense } from "react";
-import CostCalculatorContent from "./CostCalculatorContent";
+import CostCalculator from "./CostCalculator";
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="p-6 text-white">Loading...</div>}>
-      <CostCalculatorContent />
+    <Suspense fallback={<div className="p-6">Loading...</div>}>
+      <CostCalculator />
     </Suspense>
   );
 }
