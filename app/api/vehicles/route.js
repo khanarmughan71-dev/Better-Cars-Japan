@@ -26,16 +26,15 @@ export async function GET() {
       vehicles,
     });
   } catch (error) {
-    console.error("Vehicle API Error:", error);
+    console.error(error);
 
-    return NextResponse.json(
+    return Response.json(
       {
         success: false,
-        message: "Failed to load vehicles.",
+        message: error.message,
+        stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
       },
-      {
-        status: 500,
-      }
+      { status: 500 },
     );
   }
 }
