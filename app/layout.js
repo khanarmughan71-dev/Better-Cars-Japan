@@ -13,7 +13,14 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Japan Car Export Desk",
-  description: "A lightweight vehicle lookup tool for exporting cars from Japan",
+  description:
+    "A lightweight vehicle lookup tool for exporting cars from Japan",
+
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
